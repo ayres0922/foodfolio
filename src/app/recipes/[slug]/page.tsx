@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import BackToList from "../../_components/back-to-list";
 import { SiteFooter, SiteHeader } from "../../_components/site-chrome";
 import { getRecipe, recipeNo, recipes } from "@/data/recipes";
 
@@ -28,6 +29,9 @@ export default function RecipePage({ params }: PageProps<"/recipes/[slug]">) {
         </Suspense>
       </main>
       <SiteFooter />
+
+      {/* 右下浮動按鈕：隨時回到食譜列表 */}
+      <BackToList href="/#recipes" label="食譜列表" />
     </div>
   );
 }

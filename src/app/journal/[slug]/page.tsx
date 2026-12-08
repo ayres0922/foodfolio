@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import BackToList from "../../_components/back-to-list";
 import { SiteFooter, SiteHeader } from "../../_components/site-chrome";
 import { getJournal, journal, journalRecipe } from "@/data/journal";
 import { formatTime } from "@/data/recipes";
@@ -28,6 +29,8 @@ export default function JournalPage({ params }: PageProps<"/journal/[slug]">) {
         </Suspense>
       </main>
       <SiteFooter />
+      {/* 右下浮動按鈕：隨時回到隨筆列表 */}
+      <BackToList href="/#journal" label="隨筆列表" />
     </div>
   );
 }

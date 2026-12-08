@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Sans_TC } from "next/font/google";
+import ServiceWorker from "./_components/service-worker";
 import "./globals.css";
 
 // 黑體：思源黑體（Noto Sans TC）
@@ -13,12 +14,27 @@ const notoSansTC = Noto_Sans_TC({
 export const metadata: Metadata = {
   title: "食序｜我的食譜收藏",
   description: "食序：收藏每一道想再做一次的料理，把日常的味道整理成有序的食譜本。",
+  applicationName: "食序",
+  // iOS：加到主畫面後以獨立視窗開啟；狀態列用預設（不壓在內容上，版面不變）
+  appleWebApp: { capable: true, title: "食序", statusBarStyle: "default" },
+  // 避免 iOS 把食譜裡的數字（如 800ml、170°C）自動變成電話連結
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  // 瀏覽器網址列／狀態列的顏色，跟網站底色一致
+  themeColor: "#f8f7f4",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-Hant" className={`${notoSansTC.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ServiceWorker />
+      </body>
     </html>
   );
 }

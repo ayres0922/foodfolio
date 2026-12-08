@@ -83,25 +83,6 @@ export function SiteFooter() {
         </Link>
         <p className="mt-4 text-[11px] tracking-[0.3em] text-ink/50">一個人的家常食譜收藏</p>
         <p className="mt-6 text-[10px] tracking-[0.2em] text-ink/35">Copyright © 2026 FOODFOLIO. All Rights Reserved.</p>
-
-        {/* 圖片授權標示 */}
-        <p className="mx-auto mt-6 max-w-3xl text-[10px] leading-5 text-ink/35">
-          圖片來源 Pexels：
-          {recipes.map((r, i) => (
-            <span key={r.slug}>
-              {r.name}{" "}
-              <a
-                href={r.credit.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-2 hover:text-ink/70 hover:underline"
-              >
-                © {r.credit.author}
-              </a>
-              （{r.credit.license}）{i < recipes.length - 1 && "・"}
-            </span>
-          ))}
-        </p>
       </div>
     </footer>
   );
