@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
 /** 外框立即顯示；讀取網址參數的內容放在 Suspense 裡 */
 export default function JournalPage({ params }: PageProps<"/journal/[slug]">) {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="site-page flex flex-1 flex-col">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 md:px-10">
         <Suspense fallback={<JournalSkeleton />}>

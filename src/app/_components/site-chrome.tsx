@@ -23,7 +23,7 @@ function Avatar({ className = "h-10 w-10" }: { className?: string }) {
  * 頁首：
  * - 電腦版（lg 以上）：固定的左側欄（Logo、選單）＋ 右上角登出
  * - 手機版：Logo 在左、登出在右，底部固定導覽列
- * 版面左側／底部的留白在 layout.tsx 的 body 上。
+ * 版面左側／底部的留白在每一頁根元素的 site-page（globals.css）。
  * divider：底部加一條分隔線（首頁、登入頁關掉）。
  */
 export function SiteHeader({ divider = true }: { divider?: boolean } = {}) {

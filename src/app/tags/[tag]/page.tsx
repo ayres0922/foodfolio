@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/tags/[tag]">): Pr
 
 export default function TagPage({ params }: PageProps<"/tags/[tag]">) {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="site-page flex flex-1 flex-col">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-24 pt-10 md:px-10">
         <Suspense fallback={<TagSkeleton />}>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="site-page flex flex-1 flex-col">
       {/* 下方直接接米色波浪，不需要分隔線 */}
       <SiteHeader divider={false} />
 

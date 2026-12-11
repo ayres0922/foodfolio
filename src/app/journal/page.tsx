@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 /** 隨筆分頁：全部隨筆，可依年份篩選，依月份分組、由新到舊 */
 export default function JournalPage() {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="site-page flex flex-1 flex-col">
       <SiteHeader divider={false} />
 
       <main className="mx-auto w-full max-w-[1320px] flex-1 px-4 pb-16 pt-1 sm:px-6 lg:px-8 lg:pt-4">

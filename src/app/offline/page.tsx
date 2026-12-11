@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 /** 沒有網路、而且這一頁之前沒看過時，Service Worker 會顯示這一頁 */
 export default function OfflinePage() {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="site-page flex flex-1 flex-col">
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-24 text-center md:px-10">
         <SectionTitle kicker="暫時連不上網路" title="目前離線" highlight="離線" en="OFFLINE" />

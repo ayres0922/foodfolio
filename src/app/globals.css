@@ -43,3 +43,19 @@ body {
     opacity: 1;
   }
 }
+
+/*
+ * 有側欄、底部導覽列的頁面（SiteHeader）：手機版底部留出導覽列的高度，電腦版左側留出側欄的寬度。
+ * 放在每一頁的根元素上，而不是 body：cacheComponents 會把上一頁藏起來留在畫面裡（display: none），
+ * 用 body:has(側欄) 判斷的話，從食譜本按「登出」回到首頁時，首頁也會被往右推。
+ */
+@utility site-page {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  @variant lg {
+    padding-bottom: 0;
+    padding-left: 16rem;
+  }
+  @variant xl {
+    padding-left: 18rem;
+  }
+}

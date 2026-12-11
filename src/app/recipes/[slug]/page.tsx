@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/recipes/[slug]">)
 /** 外框（頁首、頁尾）立即顯示；讀取網址參數的內容放在 Suspense 裡 */
 export default function RecipePage({ params }: PageProps<"/recipes/[slug]">) {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="site-page flex flex-1 flex-col">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 md:px-10">
         <Suspense fallback={<RecipeSkeleton />}>
