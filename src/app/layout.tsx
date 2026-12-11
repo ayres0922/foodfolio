@@ -31,7 +31,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-Hant" className={`${notoSansTC.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      {/* 有側欄的頁面（食譜本）：電腦版左邊讓出側欄寬度、手機版底部讓出導覽列高度；landing page 沒有側欄，不留白 */}
+      <body className="min-h-full flex flex-col has-[[data-shell]]:pb-[calc(4rem+env(safe-area-inset-bottom))] lg:has-[[data-shell]]:pb-0 lg:has-[[data-shell]]:pl-64 xl:has-[[data-shell]]:pl-72">
         {children}
         <ServiceWorker />
       </body>

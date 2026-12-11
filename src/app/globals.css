@@ -33,3 +33,13 @@ body {
   background: var(--color-terra);
   color: #fff;
 }
+
+/* 今日餐桌換菜時的淡入 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

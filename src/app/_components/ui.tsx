@@ -39,6 +39,23 @@ export function SectionTitle({
   );
 }
 
+/** 首頁區塊標題：葉子＋標題＋英文小字靠左，右邊可放一個動作 */
+export function SectionHeading({ title, en, action }: { title: string; en: string; action?: ReactNode }) {
+  return (
+    <div className="flex items-end justify-between gap-4">
+      <h2 className="flex items-center gap-3">
+        <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-terra/80 lg:h-7 lg:w-7">
+          <path d="M4 20C4 10.5 9.5 4.5 20 4c0 10.5-6 16-16 16Z" fill="currentColor" opacity={0.85} />
+          <path d="M4 20c4-4.5 7.5-8 11.5-11" fill="none" stroke="#fdfcfa" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+        <span className="text-[22px] font-bold tracking-[0.2em] lg:text-[26px]">{title}</span>
+        <span className="mt-1.5 text-[10px] tracking-[0.4em] text-ink/40">{en}</span>
+      </h2>
+      {action}
+    </div>
+  );
+}
+
 const WAVE_PATH = "M0 40 C 240 8, 480 8, 720 28 S 1200 56, 1440 20 L1440 56 L0 56 Z";
 
 /**

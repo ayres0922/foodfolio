@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "食序：收藏每一道想再做一次的料理，把日常的味道整理成有序的食譜本。",
     lang: "zh-Hant",
     dir: "ltr",
-    start_url: "/",
+    start_url: "/app",
     scope: "/",
     display: "standalone",
     orientation: "portrait",

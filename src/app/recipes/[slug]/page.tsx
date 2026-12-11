@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import BackToList from "../../_components/back-to-list";
+import AddToShopping from "../../_components/add-to-shopping";
 import { SiteFooter, SiteHeader } from "../../_components/site-chrome";
 import { getRecipe, recipeNo, recipes } from "@/data/recipes";
 
@@ -30,8 +30,6 @@ export default function RecipePage({ params }: PageProps<"/recipes/[slug]">) {
       </main>
       <SiteFooter />
 
-      {/* 右下浮動按鈕：隨時回到食譜列表 */}
-      <BackToList href="/#recipes" label="食譜列表" />
     </div>
   );
 }
@@ -65,7 +63,7 @@ async function RecipeContent({ params }: { params: PageProps<"/recipes/[slug]">[
   return (
     <>
         <div className="flex items-center justify-between py-5 text-xs tracking-[0.2em] text-ink/50">
-          <Link href="/#recipes" className="transition-colors hover:text-terra">
+          <Link href="/app#recipes" className="transition-colors hover:text-terra">
             ← 回到食譜
           </Link>
           <span>
@@ -103,16 +101,8 @@ async function RecipeContent({ params }: { params: PageProps<"/recipes/[slug]">[
                 <h2 className="flex items-baseline gap-3 text-lg font-bold tracking-[0.2em]">
                   食材 <span className="text-[10px] font-normal tracking-[0.3em] text-ink/45">INGREDIENTS</span>
                 </h2>
-                {/* 加入採買清單：之後再接上功能，目前只有外觀 */}
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1.5 pb-0.5 text-xs tracking-[0.15em] text-ink/60 transition-colors hover:text-terra"
-                >
-                  <svg aria-hidden viewBox="0 0 20 20" className="h-3.5 w-3.5">
-                    <path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                  加入採買
-                </button>
+                {/* 加入採買清單：一次加入全部食材 */}
+                <AddToShopping recipe={{ slug: recipe.slug, name: recipe.name, ingredients: recipe.ingredients }} />
               </div>
               {/* 桌機：填滿到照片底部 */}
               <div className="mt-4 rounded-2xl bg-latte/70 px-6 py-2 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">

@@ -1,7 +1,5 @@
-import type { CSSProperties } from "react";
-
 /**
- * 紙張質感：細顆粒雜點＋少量不規則小圓點；隨筆區另外加上手繪橫線（像筆記本的格線）。
+ * 紙張質感：很淡的細顆粒；隨筆區另外加上手繪橫線（像筆記本的格線）。
  * 放在色帶裡（父層要 relative），不擋內容、不能點。
  */
 
@@ -18,34 +16,6 @@ const RULED = svgUrl(
   `<svg xmlns='http://www.w3.org/2000/svg' width='720' height='96'><g fill='none' stroke='#2b2a28' stroke-opacity='0.09' stroke-width='1' stroke-linecap='round'><path d='M0 47c90-2.5 170 2 260 0.5s200-3 280-0.5 120 1.5 180 0'/><path d='M0 95c120 1.5 210-2.5 330-1s180 2.5 260 1 90-1 130 0'/></g></svg>`,
 );
 
-type Dot = { x: string; y: string; size: number; terra?: boolean; mobile?: boolean };
-
-// 小圓點：手動挑的留白處（色帶左右邊緣、標題兩側），避開文字與照片
-const dots: Record<"today" | "journal", Dot[]> = {
-  today: [
-    { x: "11%", y: "19%", size: 5, terra: true, mobile: true },
-    { x: "12.6%", y: "22%", size: 3, mobile: true },
-    { x: "7%", y: "84%", size: 4 },
-    { x: "52%", y: "90%", size: 3, terra: true },
-    { x: "89%", y: "26%", size: 3 },
-    { x: "95%", y: "62%", size: 5 },
-  ],
-  journal: [
-    { x: "10%", y: "15%", size: 4, terra: true, mobile: true },
-    { x: "34%", y: "19%", size: 3 },
-    { x: "70.5%", y: "16%", size: 5 },
-    { x: "72%", y: "19%", size: 3 },
-    { x: "96%", y: "52%", size: 4 },
-  ],
-};
-
-// 不規則小圓點：每顆用略微不同的圓角，看起來像手點的
-const blobRadius = [
-  "48% 52% 45% 55% / 55% 45% 55% 45%",
-  "55% 45% 50% 50% / 45% 55% 45% 55%",
-  "45% 55% 58% 42% / 52% 48% 52% 48%",
-];
-
 export default function PaperTexture({ variant, className = "" }: { variant: "today" | "journal"; className?: string }) {
   return (
     <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
@@ -56,24 +26,6 @@ export default function PaperTexture({ variant, className = "" }: { variant: "to
       {variant === "journal" && (
         <div className="absolute inset-0" style={{ backgroundImage: RULED, backgroundPosition: "center 12px" }} />
       )}
-
-      {dots[variant].map((d, i) => {
-        const style: CSSProperties = {
-          left: d.x,
-          top: d.y,
-          width: d.size,
-          height: d.size,
-          borderRadius: blobRadius[i % blobRadius.length],
-        };
-        return (
-          <span
-            key={i}
-            // 手機上只留標記 mobile 的幾顆，避免壓到內容
-            className={`absolute ${d.mobile ? "" : "hidden md:block"} ${d.terra ? "bg-terra/40" : "bg-ink/20"}`}
-            style={style}
-          />
-        );
-      })}
     </div>
   );
 }

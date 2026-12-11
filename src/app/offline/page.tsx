@@ -18,7 +18,7 @@ export default function OfflinePage() {
           這一頁還沒有存在手機裡。之前看過的食譜和隨筆，離線時仍然可以打開；恢復連線後，再回來看看吧。
         </p>
         <div className="mt-12">
-          <OutlineButton href="/">回到首頁</OutlineButton>
+          <OutlineButton href="/app">回到食譜本</OutlineButton>
         </div>
       </main>
       <SiteFooter />

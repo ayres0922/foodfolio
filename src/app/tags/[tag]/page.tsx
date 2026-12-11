@@ -84,7 +84,7 @@ async function TagContent({ params }: { params: PageProps<"/tags/[tag]">["params
                 </Link>
               ))}
           </div>
-          <Link href="/#recipes" className="mt-10 inline-block border-b border-ink/30 pb-0.5 text-xs tracking-[0.2em] text-ink/60 hover:border-terra hover:text-terra">
+          <Link href="/app#recipes" className="mt-10 inline-block border-b border-ink/30 pb-0.5 text-xs tracking-[0.2em] text-ink/60 hover:border-terra hover:text-terra">
             ← 回到全部食譜
           </Link>
         </div>

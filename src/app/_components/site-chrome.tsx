@@ -1,64 +1,92 @@
 import Link from "next/link";
 import Logo from "./logo";
-import MobileNav from "./mobile-nav";
+import { nav } from "./nav-data";
+import { SideNav, TabBar } from "./nav-links";
+import PaperTexture from "./paper-texture";
 import { recipes } from "@/data/recipes";
 
-export const nav = [
-  { href: "/#today", label: "今日餐桌" },
-  { href: "/#recipes", label: "食譜" },
-  { href: "/#journal", label: "隨筆" },
-  { href: "/#about", label: "關於食序" },
-];
+export { nav };
+
+/** 登入用的圓形頭像圖示 */
+function Avatar({ className = "h-10 w-10" }: { className?: string }) {
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-latte text-ink/45 ring-1 ring-ink/10 ${className}`}>
+      <svg aria-hidden viewBox="0 0 20 20" className="h-1/2 w-1/2">
+        <circle cx="10" cy="6.5" r="3.5" fill="currentColor" />
+        <path d="M3 18c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5Z" fill="currentColor" />
+      </svg>
+    </span>
+  );
+}
 
 /**
- * 頁首：Logo 置中，左右小字，選單在下方置中；淺色底、深色字，不放背景照片。
- * divider：底部加一條分隔線（首頁下方接波浪，所以關掉）。
+ * 頁首：
+ * - 電腦版（lg 以上）：固定的左側欄（Logo、選單）＋ 右上角登出
+ * - 手機版：Logo 在左、登出在右，底部固定導覽列
+ * 版面左側／底部的留白在 layout.tsx 的 body 上。
+ * divider：底部加一條分隔線（首頁、登入頁關掉）。
  */
 export function SiteHeader({ divider = true }: { divider?: boolean } = {}) {
   return (
-    <div className="relative">
-      {/* 手機：往上滑時出現的精簡頂欄 */}
-      <MobileNav links={nav} />
-    <header className="relative mx-auto w-full max-w-6xl px-6 pb-6 pt-10 md:px-10 md:pb-10 md:pt-14">
-      <div className="grid grid-cols-1 items-center md:grid-cols-3">
-        <p className="hidden text-[11px] tracking-[0.25em] text-ink/60 md:block">
-          家常食譜收藏・收錄 {String(recipes.length).padStart(2, "0")} 道
-        </p>
-        <Link href="/" className="flex justify-center" aria-label="食序 首頁">
-          <Logo className="h-14 w-auto md:h-16" priority />
-        </Link>
-        <div className="absolute right-6 top-10 flex items-center gap-5 text-[11px] tracking-[0.2em] text-ink/70 md:static md:justify-end">
-          <Link href="/login" className="hidden transition-colors hover:text-terra md:inline">
-            註冊
+    <>
+      {/* ── 電腦版左側欄 ── */}
+      <aside data-shell className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col overflow-y-auto bg-latte px-6 pb-8 pt-10 lg:flex xl:w-72">
+        <PaperTexture variant="today" />
+        <div className="relative flex flex-1 flex-col">
+          <Link href="/app" className="block px-3" aria-label="食序 食譜本">
+            <Logo className="h-20 w-auto" />
           </Link>
-          <Link href="/login" className="inline-flex items-center gap-1.5 transition-colors hover:text-terra">
-            <svg aria-hidden viewBox="0 0 20 20" className="h-3.5 w-3.5">
-              <circle cx="10" cy="6.5" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              <path d="M3 18c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-            </svg>
-            登入
+          <p className="mt-3 px-3 text-[11px] tracking-[0.25em] text-ink/55">
+            家常食譜收藏・收錄 {String(recipes.length).padStart(2, "0")} 道
+          </p>
+
+          <div className="mt-12">
+            <SideNav />
+          </div>
+
+          {/* 側欄底部的小字 */}
+          <div className="mt-auto px-3 pt-12">
+            <span aria-hidden className="block h-px w-10 bg-terra" />
+            <p className="mt-4 text-[13px] leading-7 tracking-[0.3em] text-ink/55">
+              一個人的
+              <br />
+              家常食譜收藏
+            </p>
+            <p className="mt-2 text-[10px] tracking-[0.45em] text-ink/35">SINCE 2026</p>
+          </div>
+        </div>
+      </aside>
+
+      {/* ── 電腦版頂部：右上角登出（還沒串接帳號，先回到 landing page） ── */}
+      <header className="relative z-20 hidden items-center justify-end px-8 pb-2 pt-6 lg:flex">
+        <Link href="/" className="group flex shrink-0 items-center gap-3 text-[13px] tracking-[0.2em] text-ink/70 transition-colors hover:text-terra">
+          <Avatar />
+          登出
+        </Link>
+      </header>
+
+      {/* ── 手機版頁首 ── */}
+      <header className="relative z-20 lg:hidden">
+        <div className="flex items-center justify-between px-4 pb-3 pt-5">
+          <Link href="/app" className="flex h-14 items-center" aria-label="食序 食譜本">
+            <Logo className="h-14 w-auto" />
+          </Link>
+          <Link href="/" aria-label="登出" className="flex h-11 items-center gap-2 rounded-full pl-1.5 pr-3.5 text-xs tracking-[0.15em] text-ink/65 ring-1 ring-ink/10 transition-colors hover:text-terra">
+            <Avatar className="h-8 w-8" />
+            登出
           </Link>
         </div>
-      </div>
-      {/* 手機上每個選單項目上下加大可點範圍（約 44px 高），字的位置不變 */}
-      <nav className="mt-5 flex flex-wrap items-center justify-center gap-x-7 pb-0 md:mt-8 md:gap-x-9 md:gap-y-2 md:pb-2">
-        {nav.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="py-3 text-[13px] tracking-[0.2em] text-ink/80 transition-colors hover:text-terra md:py-0"
-          >
-            {link.label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+      </header>
+
       {divider && (
         <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
           <hr className="border-ink/15" />
         </div>
       )}
-    </div>
+
+      {/* ── 手機版底部導覽列 ── */}
+      <TabBar />
+    </>
   );
 }
 
@@ -79,7 +107,7 @@ export function SiteFooter() {
           ))}
         </nav>
         <Link href="/" className="mt-10 inline-block" aria-label="食序 首頁">
-          <Logo className="mx-auto h-10 w-auto" />
+          <Logo className="mx-auto h-12 w-auto" />
         </Link>
         <p className="mt-4 text-[11px] tracking-[0.3em] text-ink/50">一個人的家常食譜收藏</p>
         <p className="mt-6 text-[10px] tracking-[0.2em] text-ink/35">Copyright © 2026 FOODFOLIO. All Rights Reserved.</p>
