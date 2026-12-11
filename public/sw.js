@@ -6,9 +6,9 @@
  * 修改這個檔案的快取策略時，記得把 VERSION 加一，舊快取才會被清掉。
  */
 const VERSION = "v1";
-const PAGES = `foodfolio-pages-${VERSION}`;
-const STATIC = `foodfolio-static-${VERSION}`;
-const IMAGES = `foodfolio-images-${VERSION}`;
+const PAGES = `foodfolio-v1-pages-${VERSION}`;
+const STATIC = `foodfolio-v1-static-${VERSION}`;
+const IMAGES = `foodfolio-v1-images-${VERSION}`;
 const OFFLINE_URL = "/offline";
 
 const PRECACHE = [OFFLINE_URL, "/logo.png", "/icons/icon-192.png", "/icons/icon-512.png"];

@@ -15,7 +15,7 @@ export type ShoppingItem = {
   recipeName: string | null;
 };
 
-const KEY = "foodfolio:shopping";
+const KEY = "foodfolio-v1:shopping";
 const EMPTY: ShoppingItem[] = [];
 
 let cache: ShoppingItem[] | null = null;
